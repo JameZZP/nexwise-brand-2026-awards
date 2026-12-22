@@ -343,10 +343,10 @@ body.watching *:not(video),body.watching *::before,body.watching *::after{animat
 .asset .audioTools>*{border-radius:6px;background:#041424e6;border:1px solid #a6d8f680;color:white;padding:4px 7px;text-decoration:none;font-size:12px}
 .asset .audioTools[hidden]{display:none}
 .asset .play-overlay.needClick{width:auto;white-space:nowrap;border-radius:20px;height:40px;font-size:14px;padding:0 14px}
-.offline #editBtn,.offline #exportBtn{display:none!important}</style>
+</style>
 </head>
-<body class="offline">
-<header class="top"><div class="wrap top-inner"><a class="brand" href="#home">NEXWISE <b>·</b><small>杰创智能 / 2026</small></a><nav><a href="#overview">成果总览</a><a href="#exhibitions">展会战报</a><a href="#media">全球媒体</a><a href="#social">新媒体</a><a href="#ai">AI提效</a><a href="#team">团队价值</a></nav><div class="tools"><button id="editBtn">内容编辑</button><button hidden id="exportBtn" title="分段保存当前文字、图片和视频">导出 HTML</button><button class="primary" id="fullBtn">全屏汇报</button></div></div></header>
+<body class="reader"><div id="loadLive" style="position:fixed;inset:0;background:#08162a;color:white;z-index:99999;text-align:center;padding-top:40vh">正在读取最新战报…</div>
+<header class="top"><div class="wrap top-inner"><a class="brand" href="#home">NEXWISE <b>·</b><small>杰创智能 / 2026</small></a><nav><a href="#overview">成果总览</a><a href="#exhibitions">展会战报</a><a href="#media">全球媒体</a><a href="#social">新媒体</a><a href="#ai">AI提效</a><a href="#team">团队价值</a></nav><div class="tools"><button id="editBtn">内容编辑</button><button id="exportBtn" title="分段保存当前文字、图片和视频">导出 HTML</button><button class="primary" id="fullBtn">全屏汇报</button></div></div></header>
 <div id="cloudTools"><span id="cloudNote" role="status"></span><div><button id="loadDraft">打开云端草稿</button><button id="saveCloud">保存到云端</button><button id="publish">发布分享</button><button id="direct" hidden>直接生成链接</button><button id="localShare">分享本机版本</button><button id="copyLink" hidden>复制链接</button></div></div>
 <div id="publishPanel" role="dialog" aria-modal="true" aria-labelledby="publishTitle" hidden><section><h3 id="publishTitle"></h3><div role="status" aria-live="polite" id="publishMessage"></div><progress id="publishProgress" hidden></progress><div id="shareStrip" hidden><input aria-label="访客链接" readonly id="localURL"><button id="localCopy">复制链接</button></div><div id="publishActions"><button type="button" id="publishBack">取消</button><button type="button" id="publishGo">确认发布</button></div></section></div>
 <dialog id="shareBox"><h3>分享已发布的战报</h3><p>访客可以查看和播放。再次发布后，链接保持不变。</p><input id="shareURL" readonly aria-label="公开链接"><div><button id="shareClose">关闭</button> <button id="copyNow">复制链接</button></div></dialog>
@@ -364,7 +364,7 @@ body.watching *:not(video),body.watching *::before,body.watching *::after{animat
 <div class="present-tip">↑ / ↓ 切换专题 · Esc 退出全屏</div>
 <div class="modal" id="assetModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-in"><h3 id="modalTitle">替换素材</h3><p>选取本地文件，或填写可直接访问的图片/视频文件地址（不是视频平台分享页）。</p><input type="file" id="fileInput"><p>或使用文件直链</p><input type="url" id="urlInput" placeholder="https://..."><div class="video-editor hidden" id="videoEditor"><video id="editorVideo" controls playsinline preload="auto"></video><div class="video-status" aria-live="polite" id="videoStatus">选取视频后可预览及设置封面。</div><progress id="repairProgress" max="100" hidden></progress><button type="button" id="repairVideo" hidden>修复黑屏 / 仅有声音</button> <button type="button" id="repairWebm" hidden>改用 WebM 修复</button><div class="row-tools"><input type="range" id="frameRange" min="0" max="1" step="0.01" value="0" aria-label="视频选帧时间轴" disabled><span class="note" id="frameTime">0:00 / 0:00</span><button id="captureFrame" disabled>截取当前帧</button></div><div class="row-tools"><img id="posterPreview" alt="当前封面"><div style="flex:1;min-width:150px"><label for="coverFile" class="note">或上传自定义封面（图片）</label><input type="file" id="coverFile" accept="image/*" class="cover-file"></div><button id="clearPoster">清除封面</button></div></div><p id="uploadNote" class="note">本地素材仅保存于当前浏览器，导出HTML可将本地素材嵌入。</p><div class="modal-buttons"><button id="cancelAsset">取消</button><button class="primary" id="saveAsset">保存素材</button></div></div></div>
 <div class="modal" id="textModal" role="dialog" aria-modal="true" aria-labelledby="textTitle"><div class="modal-in"><h3 id="textTitle">编辑文字</h3><p>可修改标题、说明或数字。相关数字请保持统计口径一致。</p><textarea id="textInput" aria-label="编辑文字"></textarea><div class="modal-buttons"><button id="resetText">恢复原文</button><button id="cancelText">取消</button><button class="primary" id="saveText">保存文字</button></div></div></div><div class="modal lightbox" id="lightbox"><button id="closeLightbox">关闭 ×</button><img id="lightImg" alt="放大图片"></div><div class="toast" id="toast" role="status"></div>
-<script type="application/json" id="embeddedMedia">{"__report_text_v2__": {"static:home:0": "杰创智能", "static:home:4": "聚焦常青云AI算力基础设施与掌安星AI安全产品，打造“权威媒体、海外传播、展会营销与垂直短视频”四维品牌增长矩阵。", "static:home:7": "2026年度全平台品牌曝光", "static:home:8": "", "static:home:14": "海内外大型展会", "static:home:17": "新开垂直账号曝光", "static:home:11": "国内外商机线索", "static:home:9": "3000", "static:overview:4": "（万次）", "static:overview:5": "合计约 11,050 万次。", "static:overview:8": "8场重点行业大展曝光量", "event:extra:name": "APEC", "event:extra:desc": "在国家级大型活动中展示杰创智能", "event:extra:num": "100万+", "event:data:num": "80万+", "static:exhibitions:3": "", "static:media:2": "首年获得俄罗斯、日本和尼日利亚国家电视台报道。", "static:home:1": "品牌传播 · 业务增长 · 团队创新", "static:home:2": "让品牌影响力", "static:home:3": "成为业务增长力", "static:overview:2": "在极少媒体投放预算的情况下，依靠内容创新、资源联动、自主运营撬动全年总曝光破亿，创造超高费效比。", "static:overview:9": "3000+", "static:overview:11": "各大展会及自媒体账号销售线索", "static:overview:14": "国内外主流媒体协同发声，海外自媒体账号曝光300万+", "static:media:9": "CGTN 多语种平台面向全球分发，覆盖全球百余个国家和地区。", "static:media:4": "CGTN 刘欣专访", "static:media:6": "杰创智能再登中央广播电视总台《奇妙中国行》", "static:social:2": "新账号从零起步，靠场景化、故事化视频带来客户线索。", "static:social:1": "主动突破，新账号冷启动成功", "ai:speed": "从脚本到成片，团队研究调整，提升工作效率和成品质量。", "static:ai:1": "借力AI工具赋能内容生产", "ai:scope": "", "static:footer:0": "", "static:overview:17": "大幅提升工作效率和工作质量。", "static:overview:16": "AI 自制创意视频、海报", "static:home:12": "9", "static:exhibitions:2": "按专项曝光排序，点击查看现场报道。", "event:canton:num": "650万+", "static:overview:6": "8850万+", "static:home:5": "1.11", "ai:cash": "¥800", "outlet:nigeria:name": "新加坡海峡时报", "outlet:cctv:desc": "国家级媒体", "static:social:14": "", "team:members": "市场品牌组：曾媛媛、张适、卓丽仪，关慧珊、张家荣、梁诗敏，邓海婷、唐穆洁", "static:team:14": "从 5 万元外包方案到 800 元自主制作，突破传统创作成本限制", "static:team:11": "自主孵化垂直账号，实现千万曝光，转化有效销售线索", "static:closing:1": "有限的资源", "static:closing:2": "无限的创造力！", "jc:reach": "公众号、视频号、抖音号", "static:ai:2": "5 万元的外包样片未达预期，团队用 800 元自行完成制作。", "team:quote": "每一次突破，都源于我们对现状的不满足。"}, "ai-poster": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/1d98a712-fe66-4da2-99f9-49efda5a454b", "poster": ""}, "ai-process": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/403432ef-1f54-41ea-a14c-33cbf0bd7c30", "poster": ""}, "airshow-interview": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/lite/f2f69303-9bae-4d31-9b7d-9473335f076d.mp4", "poster": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/d890a72c-d9b7-4372-9fcf-3bf4e608dd60"}, "airshow-photo1": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/61e6a29b-0e85-46ff-922e-453256b5ca26", "poster": ""}, "airshow-photo2": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/633d5b5f-b2b5-4f58-a45a-8a84f081fdae", "poster": ""}, "canton-interview": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/lite/8260ca86-221e-4683-94fb-1a449b08fb72.mp4", "poster": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/362b55d4-349d-4a71-8047-301394623625"}, "canton-photo1": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/c1bad45a-10e7-472f-8ece-198fbcc29b36", "poster": ""}, "canton-photo2": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/0653c83d-1a25-4ac7-bbb3-8d9ea7cc04b0", "poster": ""}, "chain-photo1": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/e5194d40-0580-4310-932f-c8298b7f31d7", "poster": ""}, "chain-photo2": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/7276fdc4-cb0f-4508-91b9-0a460ed3a7a4", "poster": ""}, "data-interview": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/lite/299f64e6-c4fa-48f5-8c10-f06353a98879.mp4", "poster": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/55d65b6f-b198-4c89-afe2-7b4cd95114d4"}, "data-photo1": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/5c315d01-0842-4ea2-91fa-cdddd36e90fe", "poster": ""}, "data-photo2": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/a8bb29aa-7b5f-41b6-b064-f291a0122cea", "poster": ""}, "dsa-interview": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/lite/ecb2323f-3ddf-43ae-be11-54d9dc6a74b5.mp4", "poster": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/66fd49f6-1cce-4f0f-a181-c95f8de9972d"}, "dsa-photo1": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/cd3d6ca4-78ca-4316-b5d8-bf7572fb02ca", "poster": ""}, "dsa-photo2": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/552d785a-4673-4e60-9c1b-6968573fb38d", "poster": ""}, "extra-interview": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/lite/a3dd4bbf-530b-41d5-9f53-dc58bb62134a.mp4", "poster": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/2a5fce68-0c3e-4957-b3ab-d7f1a0f2c1e9"}, "extra-photo1": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/d1568734-6890-426c-8111-28fbe0bcbc9b", "poster": ""}, "extra-photo2": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/f542778f-690f-45bb-bfd3-e11a31865c48", "poster": ""}, "intl-analytics": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/6da20d9c-c56a-4bc1-9fb4-5d90c2cfb237", "poster": ""}, "ip-analytics": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/e5ae2dc8-914a-427e-8169-bd851822f58e", "poster": ""}, "jc-analytics": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/7e06a227-a836-49ee-9cea-535bd6c1c2af", "poster": ""}, "lianyungang-interview": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/lite/a0aaf908-5742-46a4-82ba-bb1a78264ce6.mp4", "poster": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/d2493ffa-228a-44a3-a07b-83f891495fd9"}, "lianyungang-photo1": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/b36d40b6-ffb8-40d3-ac52-0aee6b280f9e", "poster": ""}, "lianyungang-photo2": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/fb255471-4b9f-4117-b002-77ecacfa42d9", "poster": ""}, "police-interview": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/lite/c60acadc-7b82-4308-8f5a-c3a6060ac9c0.mp4", "poster": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/e4b62860-3210-4419-8ffc-6c354fb0b62f"}, "police-photo1": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/7080d03b-b716-4532-ae39-67b08469a6ad", "poster": ""}, "police-photo2": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/672fc57d-e7b6-4219-aec3-424330228791", "poster": ""}, "robot-interview": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/lite/fdeab8f6-8399-40c1-a10d-4452d78c8518.mp4", "poster": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/ca3395d7-2d2c-4d65-9627-799f1d56c11b"}, "robot-photo1": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/ef89594f-7ec1-4bb9-9b70-32ae76b829b2", "poster": ""}, "robot-photo2": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/38eba0e0-a922-49f9-a870-f459d881916e", "poster": ""}, "team-portrait": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/2f6bde91-2f41-45e1-97fd-49c8fe736283", "poster": ""}, "team-work-1": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/74a4db84-c98f-475a-b777-1e0412c2a21e", "poster": ""}, "team-work-2": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/e45ad34e-f8f6-4255-9f0b-070373788cf5", "poster": ""}, "team-work-3": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/c924aaa2-8dba-4012-af78-6d1f236b447b", "poster": ""}, "team-work-4": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/c9b8a863-2131-4640-a728-f3542491ff99", "poster": ""}, "yunqi-interview": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/lite/b0d6ce64-9cae-4c63-8424-6473fc5a51c0.mp4", "poster": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/43311a9f-a181-48b9-aa50-9551ad7932ac"}, "yunqi-photo1": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/87ad3fa1-8ea0-4b8b-b1a8-41c0b76c8300", "poster": ""}, "yunqi-photo2": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/b87fb843-40dc-42cc-8f47-d333c4dbad50", "poster": ""}, "ai-video": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/lite/04fd8538-a56d-4407-b012-e7e6ba9f7cd6.mp4", "poster": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/b82d4669-6a09-4bf9-b342-839206164ac8"}, "cctv-video": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/lite/5a4c739a-6068-439b-be1b-7c82557b1439.mp4", "poster": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/8ede1103-dffd-466d-bad6-d939aa554e6a"}, "cgtn-video": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/lite/b3f992ba-0be5-4e88-aa3d-3fa41a175bc2.mp4", "poster": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/c24b875a-fe34-48b3-97c9-110992b12761"}, "chain-interview": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/lite/19e087f6-9ff4-4805-a1a0-81222da50c16.mp4", "poster": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/f7b36dcd-e013-4766-9103-950fce2e8dc5"}, "intl-video": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/lite/7a605ee1-5394-4a98-bf18-f014ae745b69.mp4", "poster": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/1dfde084-8bd8-40ef-93bb-03d803f902ad"}, "ip-video": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/lite/f3564f65-7e6c-4ca8-8d41-bf74d7aa6578.mp4", "poster": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/22dd19b8-2e28-45bc-81f5-2a926bcb2770"}, "japan-video": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/lite/dd4e4372-7e0a-4b27-9e62-40cf11dcc3bc.mp4", "poster": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/eec92163-043e-440d-98a8-bc367c48fa92"}, "jc-video": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/lite/a613163f-79af-48f6-8178-8df8c7a05e84.mp4", "poster": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/aed27d93-85d5-42bf-ac1c-5271bd2b2722"}, "nigeria-video": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/lite/e7763ead-e172-4693-be07-04410f9c141b.mp4", "poster": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/73e3c1dc-da95-4ed3-900a-ce24fbfd11c7"}, "russia-video": {"url": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/lite/a0157732-ecdf-4486-9378-d2debecf343c.mp4", "poster": "https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site/media/b13c1874-dc9f-454c-8cbf-fe88c8d45876"}}</script>
+<script type="application/json" id="embeddedMedia">{}</script>
 <script id="reportApp">
 const $=q=>document.querySelector(q), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const events=[
@@ -425,14 +425,14 @@ function paintAssets(only){document.querySelectorAll('[data-asset]').forEach(el=
  if(el.dataset.renderedSrc===src&&el.dataset.renderedPoster===poster)return;
  releaseMedia(el);el.dataset.renderedSrc=src;el.dataset.renderedPoster=poster;placeholder.style.display=src?'none':'';if(!src)return;
  if(el.dataset.kind==='video'){
-  const v=document.createElement('video');v.controls=true;v.preload=true?'none':'metadata';v.playsInline=true;v.setAttribute('playsinline','');if(poster)v.poster=poster;
+  const v=document.createElement('video');v.controls=true;v.preload=reader?'none':'metadata';v.playsInline=true;v.setAttribute('playsinline','');if(poster)v.poster=poster;
   if(!reader&&canRepair(val)){
    const quick=document.createElement('button');quick.type='button';quick.className='quickFix';quick.textContent='修复黑屏';
    quick.onclick=()=>{v.pause();openAsset(id);startRepair(false)};el.append(quick);
   }
   const play=document.createElement('button');play.className='play-overlay';play.type='button';play.textContent='▶';play.setAttribute('aria-label','播放 '+catalog.get(id).label);
   const err=document.createElement('div');err.className='video-error';err.hidden=true;
-  const lite=reader&&val.lite&&src.startsWith('/media/')&&val.lite==='/lite/'+src.slice(7)+'.mp4'?val.lite:''
+  const lite=reader&&val.lite&&src.startsWith(originSite+'/media/')&&val.lite===originSite+'/lite/'+src.slice(originSite.length+7)+'.mp4'?val.lite:''
   if(lite||offline){
    const tools=document.createElement('div'),sound=document.createElement('button'),alone=document.createElement('a')
    tools.className='audioTools';tools.hidden=true
@@ -515,7 +515,7 @@ function paintAssets(only){document.querySelectorAll('[data-asset]').forEach(el=
    el.insertBefore(v,placeholder);el.append(play,err,info,quality)
    return
   }
-  const optimized=(src.startsWith('/media/')?src+'?play=1':src)
+  const optimized=(src.startsWith(originSite+'/media/')?src+'?play=1':src)
   let original=optimized===src,serial=0,timer,attempted=false
   const status=document.createElement('span')
   status.className='bufferNote';status.hidden=true;status.setAttribute('role','status')
@@ -562,7 +562,7 @@ function paintAssets(only){document.querySelectorAll('[data-asset]').forEach(el=
    })
    buffering()
   }
-  play.onclick=()=>{if(offline)el.querySelector('.audioTools').hidden=false;startPlay(false)}
+  play.onclick=()=>{if(offline)el.querySelector(".audioTools").hidden=false;startPlay(false)}
   v.addEventListener('play',()=>{
    for(const other of document.querySelectorAll('main .asset video')){
     if(other===v||!other.getAttribute('src')||(!other.readyState&&other.paused))continue
@@ -854,7 +854,8 @@ function exportCancelled(){promptPanel('已取消导出','本机内容仍保留�
 $('#exportBtn').onclick=exportOptions
 $('#fullBtn').onclick=async()=>{if(document.fullscreenElement){await document.exitFullscreen();return}if(document.body.classList.contains('fullscreen')){document.body.classList.remove('fullscreen');$('#fullBtn').textContent='全屏汇报';return}edit(false);try{await document.documentElement.requestFullscreen()}catch{document.body.classList.toggle('fullscreen');$('#fullBtn').textContent='退出全屏'}};document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('fullscreen',!!document.fullscreenElement);$('#fullBtn').textContent=document.fullscreenElement?'退出全屏':'全屏汇报'});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeText();closeAsset();$('#lightbox').classList.remove('open');if(!document.fullscreenElement){document.body.classList.remove('fullscreen');$('#fullBtn').textContent='全屏汇报'}}if(e.target.matches('input,video,textarea,[data-text]')||document.querySelector('.modal.open')||!document.body.classList.contains('fullscreen'))return;if(['ArrowDown','ArrowUp','PageDown','PageUp'].includes(e.key)){e.preventDefault();const sections=[...document.querySelectorAll('main>section')];let i=sections.reduce((best,s,j)=>Math.abs(s.getBoundingClientRect().top)<Math.abs(sections[best].getBoundingClientRect().top)?j:best,0);i=Math.max(0,Math.min(sections.length-1,i+(['ArrowDown','PageDown'].includes(e.key)?1:-1)));sections[i].scrollIntoView({behavior:'smooth'})}});
-const offline=location.protocol==='file:'||Object.hasOwn(embedded,TEXT_RECORD),manager=!offline&&location.pathname==='/manage',reader=!offline&&!manager
+const originSite="https://nexwise-brand-2026-awards.sound-prawn-5443.chatgpt.site"
+const offline=false,manager=false,reader=true
 document.body.classList.remove('reader','manager','offline','cloudBusy')
 document.body.classList.add(reader?'reader':manager?'manager':'offline')
 let revision=0,ready=false,busy=false,cloud=null,lastLive=null
@@ -930,41 +931,38 @@ async function cacheSnapshot(snapshot,rev){
   tx.oncomplete=resolve;tx.onabort=reject
  })
 }
-async function startup(){
- if(offline){ready=true;return}
- if(reader){
-  try{const live=await api('/api/live');if(live)showReport(live)}
-  catch{notify('未能加载已发布内容，请刷新重试。')}
-  return
- }
- lock(true);cloudNote('正在读取本机素材和云端草稿…')
- const seed=$('#editorState')
- seed?.remove()
- let local={}
- try{db=await openDB();local=await allDB()}catch{notify('当前浏览器未能读取本地素材')}
- const localRevision=local.__cloudRevision;delete local.__cloudRevision
- const localText=local[TEXT_RECORD];delete local[TEXT_RECORD]
- try{
-  let data
-  try{data=JSON.parse(seed?.textContent||'null')}catch{}
-  if(!Number.isSafeInteger(data?.revision))data=await api('/api/editor')
-  revision=data.revision;cloud=data.draft;lastLive=data.live;ready=true
-  showLink()
-  const hasLocal=!!localText||Object.keys(local).length>0
-  const mismatch=hasLocal&&cloud&&localRevision!==revision
-  const useLocal=hasLocal&&(!mismatch||confirm('此浏览器的内容与云端版本不同。确定查看本机内容，取消打开云端草稿。不会自动发布。'))
-  const base=cloud||lastLive
-  showReport(useLocal?{text:localText||base?.text,assets:{...base?.assets,...local}}:base)
-  ready=true
-  cloudNote((useLocal?'已读取本机内容':cloud?'已打开云端草稿':'尚未保存云端草稿')+' · '+(lastLive?'已发布 '+new Date(lastLive.time).toLocaleString():'尚未发布')+' · '+assets.size+' 项素材')
- }catch(e){
-  if(!ready){
-   if(Number.isSafeInteger(localRevision))revision=localRevision
-   showReport({text:localText,assets:local})
-   announce('已保留本机内容，保存时将重连。'+e.message)
-  }else announce('部分内容显示异常。'+e.message)
- }finally{lock(false)}
+let checking=false,stamp='',pendingReport=null
+function applyLive(){
+ if(!pendingReport||Array.from(document.querySelectorAll('main video')).some(v=>!v.paused&&!v.ended)||document.fullscreenElement?.tagName==='VIDEO')return
+ const report=pendingReport
+ pendingReport=null
+ const prev=activeEvent
+ showReport(report)
+ if(stamp&&prev!==activeEvent){activeEvent=prev;renderEvent()}
+ stamp=report.time
+ document.querySelector('#loadLive')?.remove()
 }
+async function startup(){
+ if(checking||document.hidden&&stamp)return
+ checking=true
+ try{
+  const result=await api(originSite+'/api/live')
+  if(!result?.time||!result.assets||!result.text)throw Error('missing')
+  if(stamp!==result.time){
+   for(const item of Object.values(result.assets)){
+    for(const field of ['url','poster','lite'])if(/^\/(media|lite)\//.test(item[field]))item[field]=originSite+item[field]
+   }
+   pendingReport=result
+   applyLive()
+  }
+ }catch{
+  const el=document.querySelector('#loadLive')
+  if(el){el.textContent='暂时无法连接战报服务。';const retry=document.createElement('button');retry.textContent='重新加载';retry.onclick=startup;el.append(retry)}
+ }finally{checking=false}
+}
+setInterval(startup,60000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)startup()})
+for(const type of ['pause','ended','fullscreenchange'])document.addEventListener(type,()=>setTimeout(applyLive,300),true)
 async function upload(blob,label){
  if(uploaded.has(blob))return uploaded.get(blob)
  const headers={'Content-Type':blob.type||'application/octet-stream'}
