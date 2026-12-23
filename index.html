@@ -1222,7 +1222,7 @@ function withLocal(report){
   const base=bundled.assets[key]
   if(!base)continue
   if(item.url===base.url){
-   if(base.lite)item.localVideo='./'+key+'-url.mp4'
+   if(/-(video|interview)$/.test(key))item.localVideo='./'+key+'-url.mp4'
    else item.url='./'+key+'-url.jpg'
   }
   if(item.poster&&item.poster===base.poster)item.poster='./'+key+'-poster.jpg'
